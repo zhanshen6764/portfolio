@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>胡雅慧 · 品牌视觉个人站</title>
+<style>
+:root{--bg:#f3f4f6;--paper:#fff;--ink:#18202a;--muted:#66707a;--line:#dde3ea;--accent:#1f5f8b;--soft:#e8f1f7;--shadow:0 10px 30px rgba(24,32,42,.10);--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+#loader{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
+#loader.done{opacity:0;pointer-events:none}
+.loader-inner{width:min(280px,70vw);text-align:center}
+.loader-bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+#loaderFill{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+#loaderText{margin-top:12px;color:var(--muted);font-size:.9rem}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,48px)}
+.brand{font-weight:700}.brand span{color:var(--muted);font-weight:400;margin-left:6px;font-size:.85rem}
+.nav{display:flex;gap:20px;color:var(--muted)}.nav a:hover{color:var(--accent)}
+.hero{max-width:960px;margin:0 auto;padding:clamp(60px,12vw,120px) clamp(18px,5vw,48px) 40px}
+.hero-kicker{letter-spacing:.25em;color:var(--accent);font-size:.85rem;text-transform:uppercase}
+.hero-title{font-size:clamp(2rem,6vw,3.4rem);margin:12px 0;animation:rise .8s ease both}
+.hero-sub{color:var(--muted);max-width:560px;margin:14px 0 26px;animation:rise .8s .15s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;background:var(--accent);color:#fff;border:1px solid var(--accent);cursor:pointer;font-size:.95rem;transition:transform .2s ease}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--accent)}
+.works{max-width:1080px;margin:0 auto;padding:40px clamp(18px,5vw,48px)}
+.section-title{font-size:1.6rem;margin-bottom:22px}
+.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.card.visible{opacity:1;transform:none}.card:hover{transform:translateY(-4px)}
+.card-cover{height:170px;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;letter-spacing:.05em}
+.tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.35);color:#fff;font-size:.75rem;padding:4px 10px;border-radius:999px}
+.card-body{padding:18px}.card-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:8px}
+.card-title{font-size:1.15rem;margin-bottom:8px}.card-desc{color:var(--muted);font-size:.92rem}.card-bgm{margin-top:10px;font-size:.8rem;color:var(--accent)}
+.contact{max-width:960px;margin:0 auto;padding:40px clamp(18px,5vw,48px) 60px}
+.muted{color:var(--muted);font-size:.88rem;margin-top:10px}
+.site-footer{padding:24px clamp(18px,5vw,48px);color:var(--muted);font-size:.85rem;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="loader" aria-label="页面加载中"><div class="loader-inner"><div class="loader-bar"><span id="loaderFill"></span></div><p id="loaderText">加载中… 0%</p></div></div>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<header class="site-header"><div class="brand">胡雅慧<span>· 品牌视觉</span></div><nav class="nav"><a href="#works">项目</a><a href="#contact">联系</a></nav></header>
+<main>
+<section class="hero" id="hero"><p class="hero-kicker">CEO Profile</p><h1 class="hero-title">你好，我是胡雅慧</h1><p class="hero-sub">视觉传达设计学生 · 品牌视觉与策略方向，以设计思维梳理品牌形象、项目表达与传播节奏。</p><div class="hero-actions"><a class="btn" href="#works">查看项目</a><button id="bgmBtn" class="btn ghost" type="button">背景音乐：关</button></div></section>
+<section class="works" id="works"><h2 class="section-title">代表项目</h2><div class="works-grid" id="worksGrid"></div></section>
+<section class="contact" id="contact"><h2 class="section-title">联系我</h2><p>邮箱：<a href="mailto:8888888@qq.com">8888888@qq.com</a></p><p class="muted">本站为课程作业示例，项目封面为占位渐变，可在下方脚本的 WORKS 数组中替换。</p></section>
+</main>
+<footer class="site-footer"><p>© 2026 胡雅慧 · 个人作品集</p></footer>
+<script>
+var PROFILE={name:"胡雅慧",role:"视觉传达设计",email:"8888888@qq.com"};
+var WORKS=[
+{id:"w1",title:"品牌视觉升级方案",year:"2026",category:"品牌",article:"围绕品牌定位梳理标志、标准色与辅助图形，形成统一完整的视觉识别体系。",mediaType:"image",cover:"linear-gradient(135deg,#1f5f8b,#7db7d8)",video:"",poster:"",sortOrder:1,status:"published",bgm:""},
+{id:"w2",title:"市场活动主视觉策划",year:"2026",category:"海报",article:"统筹活动主题、标题层级与图形元素，输出可用于线上线下传播的海报方案。",mediaType:"image",cover:"linear-gradient(135deg,#355c7d,#6c9ab3)",video:"",poster:"",sortOrder:2,status:"published",bgm:""},
+{id:"w3",title:"品牌宣传片视觉统筹",year:"2025",category:"视频",article:"负责短片封面、字幕排版与片头视觉，协调画面节奏与品牌信息呈现。",mediaType:"video",cover:"linear-gradient(135deg,#8e6bb8,#d3b8e8)",video:"",poster:"",sortOrder:3,status:"published",bgm:"示例背景音乐"},
+{id:"w4",title:"草稿项目（前台不显示）",year:"2025",category:"排版",article:"状态为 draft 的项目不会在首页渲染，用于演示草稿与发布状态。",mediaType:"image",cover:"linear-gradient(135deg,#b8b8b8,#e0e0e0)",video:"",poster:"",sortOrder:4,status:"draft",bgm:""}
+];
+(function(){
+var loader=document.getElementById("loader"),fill=document.getElementById("loaderFill"),loaderText=document.getElementById("loaderText"),progress=0;
+var timer=setInterval(function(){progress=Math.min(100,progress+Math.random()*18);fill.style.width=progress+"%";loaderText.textContent="加载中… "+Math.round(progress)+"%";if(progress>=100){clearInterval(timer);setTimeout(function(){loader.classList.add("done")},300)}},120);
+var canvas=document.getElementById("bgCanvas"),ctx=canvas.getContext("2d"),dots=[],COUNT=42;
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+window.addEventListener("resize",resize);resize();
+for(var i=0;i<COUNT;i++){dots.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-0.5)*0.5,vy:(Math.random()-0.5)*0.5,r:1.6})}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(var a=0;a<dots.length;a++){var d=dots[a];d.x+=d.vx;d.y+=d.vy;if(d.x<0||d.x>canvas.width)d.vx*=-1;if(d.y<0||d.y>canvas.height)d.vy*=-1;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fillStyle="rgba(31,95,139,.55)";ctx.fill();for(var b=a+1;b<dots.length;b++){var e=dots[b],dx=d.x-e.x,dy=d.y-e.y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<120){ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(e.x,e.y);ctx.strokeStyle="rgba(31,95,139,"+(0.18*(1-dist/120))+")";ctx.stroke()}}}
+requestAnimationFrame(draw)}
+draw();
+var grid=document.getElementById("worksGrid");
+var list=WORKS.filter(function(w){return w.status==="published"}).sort(function(a,b){return a.sortOrder-b.sortOrder});
+function cardHtml(w){var tag=w.mediaType==="video"?"视频":"图片";var bgm=w.bgm?'<p class="card-bgm">♪ '+w.bgm+'</p>':"";return '<article class="card" data-id="'+w.id+'"><div class="card-cover" style="background:'+w.cover+'"><span class="tag">'+tag+'</span></div><div class="card-body"><div class="card-meta"><span>'+w.category+'</span><span>'+w.year+'</span></div><h3 class="card-title">'+w.title+'</h3><p class="card-desc">'+w.article+'</p>'+bgm+'</div></article>'}
+grid.innerHTML=list.length?list.map(cardHtml).join(""):'<p class="muted">暂无已发布项目，可在脚本 WORKS 数组中添加。</p>';
+var cards=document.querySelectorAll(".card");
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("visible");io.unobserve(entry.target)}})},{threshold:0.15});cards.forEach(function(c){io.observe(c)})}else{cards.forEach(function(c){c.classList.add("visible")})}
+var bgmBtn=document.getElementById("bgmBtn"),bgmOn=false;
+bgmBtn.addEventListener("click",function(){bgmOn=!bgmOn;bgmBtn.textContent=bgmOn?"背景音乐：开":"背景音乐：关"});
+})();
+</script>
+</body>
+</html>
